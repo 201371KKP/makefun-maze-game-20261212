@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crystal Cavern — a luminous maze</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand"><span class="gem"></span> CRYSTAL CAVERN</div>
+    <div class="stat"><label>LEVEL</label><strong id="h-level">1 / 3</strong></div>
+    <div class="stat"><label>TIME</label><strong id="h-time">0:00</strong></div>
+    <div class="stat"><label>STEPS</label><strong id="h-steps">0</strong></div>
+    <div class="stat"><label>KEYS</label><strong id="h-keys">0 / 1</strong></div>
+    <div class="stat"><label>CRYSTALS</label><strong id="h-crystals">0</strong></div>
+    <div class="stat"><label>SCORE</label><strong id="h-score">0</strong></div>
+    <div class="stat exit-stat"><label>EXIT</label><strong id="h-exit" class="locked">LOCKED</strong></div>
+    <div class="stat"><label>BEST</label><strong id="h-best">—</strong></div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="880" height="620"></canvas>
+      <div id="toast" aria-live="polite"></div>
+
+      <div id="overlay-title" class="overlay">
+        <div class="panel">
+          <div class="title-gem"></div>
+          <h1>CRYSTAL<br>CAVERN</h1>
+          <p class="tag">Three torch-lit mazes deep under the mountain.<br>
+          Find every golden key, gather crystals, dodge the spikes,<br>
+          and step through the portal before your light fades.</p>
+          <button id="btn-start" type="button">ENTER THE CAVERN</button>
+          <p class="keys-help">Arrows / WASD to walk &nbsp;·&nbsp; click a corridor to pathfind<br>
+          Enter start &nbsp;·&nbsp; R restart &nbsp;·&nbsp; M mute</p>
+        </div>
+      </div>
+
+      <div id="overlay-level" class="overlay hidden">
+        <div class="panel small">
+          <h2 id="level-title">LEVEL CLEAR</h2>
+          <p id="level-detail"></p>
+          <button id="btn-next" type="button">DESCEND DEEPER</button>
+        </div>
+      </div>
+
+      <div id="overlay-win" class="overlay hidden">
+        <div class="panel">
+          <div class="title-gem win-gem"></div>
+          <h1 class="win-h">YOU ESCAPED<br>THE CAVERN</h1>
+          <div class="win-grid">
+            <div><label>TOTAL TIME</label><strong id="win-time">0:00</strong></div>
+            <div><label>FINAL SCORE</label><strong id="win-score">0</strong></div>
+            <div><label>CRYSTALS</label><strong id="win-crystals">0</strong></div>
+            <div><label>STEPS</label><strong id="win-steps">0</strong></div>
+          </div>
+          <p id="win-best" class="tag"></p>
+          <button id="btn-again" type="button">PLAY AGAIN</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="side">
+      <h3>CAVERN MAP <span id="map-pct">0% explored</span></h3>
+      <canvas id="minimap" width="300" height="300"></canvas>
+      <ul class="legend">
+        <li><span class="dot player-dot"></span> You</li>
+        <li><span class="dot key-dot"></span> Golden key</li>
+        <li><span class="dot exit-dot"></span> Exit portal</li>
+        <li><span class="dot crystal-dot"></span> Crystal (+100)</li>
+        <li><span class="dot spike-dot"></span> Spikes (+5s)</li>
+      </ul>
+      <div id="objective">
+        <h4>OBJECTIVE</h4>
+        <p id="objective-text">Find the golden key to unlock the exit portal.</p>
+      </div>
+      <p class="side-help">Your torch reveals the passages around you.
+      The map fills in as you explore — keys and the portal are marked once seen,
+      so plan your route back.</p>
+      <button id="btn-restart" type="button" class="ghost">Restart run (R)</button>
+      <button id="btn-mute" type="button" class="ghost">Sound: on (M)</button>
+    </aside>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
